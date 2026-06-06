@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Projects</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg fixed-top custom-transparent-nav">
+      <div class="container mt-3">
+        
+        <a class="navbar-brand fw-bold fs-4" href="https://www.facebook.com/share/1XvpKPHUBR/" target="_blank" title="Click to visit my Facebook Profile" style="color: var(--text-color);">
+         M_Hassan<span class="text-primary">.</span>
+        </a>
+
+        <div class="d-flex align-items-center order-lg-3">
+          <button id="theme-toggle" class="btn btn-link text-decoration-none nav-icon me-3 p-0 border-0">
+            <i class="fas fa-moon fs-5"></i>
+          </button>
+
+          <a href="./index.html#contact" class="btn btn-primary rounded-pill px-4 py-2 fw-medium shadow-sm">
+            Contact
+          </a>
+
+          <button class="navbar-toggler border-0 shadow-none px-2 ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2 justify-content-center" id="navbarNav">
+          <ul class="navbar-nav floating-nav-pill shadow-lg">
+            <li class="nav-item"><a class="nav-link active px-4" href="./index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link px-4" href="./index.html#about">About</a></li>
+            <li class="nav-item"><a class="nav-link px-4" href="./index.html#skill">Skills</a></li>
+            <li class="nav-item"><a class="nav-link px-4" href="./index.html#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link px-4" href="#projects">Projects</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </nav>
+
+
+<section class="premium-ecosystem position-relative pt-6 pb-6 mt-5 overflow-hidden min-vh-100">
+  
+    <div class="position-absolute top-50 start-50 translate-middle w-75 h-75 bg-primary rounded-circle opacity-10 blur-100 z-0 pointer-events-none"></div>
+    <div class="position-absolute top-0 end-0 w-50 h-50 bg-info rounded-circle opacity-10 blur-100 z-0 pointer-events-none"></div>
+
+    <div class="hero-bg-grid z-0 pointer-events-none"></div>
+
+  <div class="container position-relative z-1 pt-5">
+    
+    <div class="text-center mb-6 reveal">
+      <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-4 premium-badge shadow-sm">
+        <span class="pulsing-indicator"></span>
+        <span class="fw-bold fs-7 text-uppercase tracking-wider">Project Ecosystem</span>
+      </div>
+      <h1 class="display-3 fw-bolder mb-4" style="letter-spacing: -0.04em; color: var(--text-color);">
+        Engineered <span class="text-primary">Brilliance.</span>
+      </h1>
+      <p class="lead text-muted max-w-700 mx-auto mb-5 fs-5">
+        A curated archive of full-stack applications, frontend architecture, and expanding backend projects using MERN and PHP.
+      </p>
+
+      <div class="premium-filter-nav d-inline-flex p-1 rounded-pill shadow-sm mb-5">
+        <button class="filter-btn active" data-filter="all">All Work</button>
+        <button class="filter-btn" data-filter="frontend">Frontend</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+      </div>
+    </div>
+
+    <div class="row g-4" id="project-grid">
+
+      <div class="col-lg-4 col-md-6 project-wrapper frontend">
+        <div class="bento-icon-card rounded-4 p-4 p-lg-5 h-100 d-flex flex-column shadow-sm group">
+          
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div class="icon-shape bg-primary-soft text-primary">
+              <i class="fas fa-keyboard fa-2x"></i>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="tech-pill">React.js</span>
+            </div>
+          </div>
+          
+          <h3 class="fw-bold fs-3 mb-2 card-title-text">SpeedType </h3>
+          <p class="text-muted fs-6 mb-4 flex-grow-1">
+            A high-performance typing practice application calculating WPM and accuracy in real-time.
+          </p>
+          
+          <div class="d-flex gap-2 mt-auto pt-4 border-top custom-card-border">
+            <a href="#" class="btn btn-secondary rounded-pill flex-grow-1 fw-bold shadow-sm btn-hover-scale">
+               in progress...
+            </a>
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4 fw-bold btn-hover-scale bg-surface">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 project-wrapper frontend">
+        <div class="bento-icon-card rounded-4 p-4 p-lg-5 h-100 d-flex flex-column shadow-sm group">
+          
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div class="icon-shape bg-info-soft text-info">
+              <i class="fas fa-calculator fa-2x"></i>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="tech-pill">Vanilla JS</span>
+            </div>
+          </div>
+          
+          <h3 class="fw-bold fs-3 mb-2 card-title-text">Age Calculator</h3>
+          <p class="text-muted fs-6 mb-4 flex-grow-1">
+            An interactive utility tool built with strict client-side validation and DOM manipulation logic.
+          </p>
+          
+          <div class="d-flex gap-2 mt-auto pt-4 border-top custom-card-border">
+            <a href="#" class="btn btn-primary rounded-pill flex-grow-1 fw-bold shadow-sm btn-hover-scale">
+              <i class="fas fa-external-link-alt me-2"></i> Live Preview
+            </a>
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4 fw-bold btn-hover-scale bg-surface">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 project-wrapper frontend">
+        <div class="bento-icon-card rounded-4 p-4 p-lg-5 h-100 d-flex flex-column shadow-sm group">
+          
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div class="icon-shape bg-warning-soft text-warning">
+              <i class="fas fa-file-signature fa-2x"></i>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="tech-pill">JavaScript</span>
+            </div>
+          </div>
+          
+          <h3 class="fw-bold fs-3 mb-2 card-title-text">Dynamic Resume</h3>
+          <p class="text-muted fs-6 mb-4 flex-grow-1">
+            An algorithmic generator that takes user input and instantly compiles a formatted CV.
+          </p>
+          
+          <div class="d-flex gap-2 mt-auto pt-4 border-top custom-card-border">
+            <a href="#" class="btn  btn-secondary rounded-pill flex-grow-1 fw-bold shadow-sm btn-hover-scale">
+               in progress...
+            </a>
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4 fw-bold btn-hover-scale bg-surface">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 project-wrapper frontend">
+        <div class="bento-icon-card rounded-4 p-4 p-lg-5 h-100 d-flex flex-column shadow-sm group">
+          
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div class="icon-shape bg-secondary-soft text-secondary">
+              <i class="fas fa-hard-hat fa-2x"></i>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="tech-pill">Bootstrap</span>
+            </div>
+          </div>
+          
+          <h3 class="fw-bold fs-3 mb-2 card-title-text">Road Platform</h3>
+          <p class="text-muted fs-6 mb-4 flex-grow-1">
+            A structured corporate UI establishing clear service hierarchies and robust grid systems.
+          </p>
+          
+          <div class="d-flex gap-2 mt-auto pt-4 border-top custom-card-border">
+            <a href="#" class="btn btn-primary rounded-pill flex-grow-1 fw-bold shadow-sm btn-hover-scale">
+              <i class="fas fa-external-link-alt me-2"></i> Live Preview
+            </a>
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4 fw-bold btn-hover-scale bg-surface">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 project-wrapper frontend fullstack">
+        <div class="bento-icon-card rounded-4 p-4 p-lg-5 h-100 d-flex flex-column shadow-sm group">
+          
+          <div class="d-flex justify-content-between align-items-start mb-4">
+            <div class="icon-shape bg-primary-soft text-primary">
+              <i class="fas fa-building fa-2x"></i>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="tech-pill">React</span>
+              <span class="tech-pill">Tailwind</span>
+            </div>
+          </div>
+          
+          <h3 class="fw-bold fs-3 mb-2 card-title-text">Cognito-soft</h3>
+          <p class="text-muted fs-6 mb-4 flex-grow-1">
+            A modern and responsive website built for the Cognito-soft software house, featuring custom animations and tailored UI components.
+          </p>
+          
+          <div class="d-flex gap-2 mt-auto pt-4 border-top custom-card-border">
+            <a href="https://cognito-soft.com" target="_blank" class="btn btn-primary rounded-pill flex-grow-1 fw-bold shadow-sm btn-hover-scale">
+              <i class="fas fa-external-link-alt me-2"></i> Live Preview
+            </a>
+            <a href="#" class="btn btn-outline-secondary rounded-pill px-4 fw-bold btn-hover-scale bg-surface">
+              <i class="fab fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+ 
+    <footer class="tech-footer position-relative pt-5 mt-5 border-top custom-footer-border">
+  <div class="container position-relative z-1 pt-4 pb-4">
+
+    <div class="row g-5 pb-5 mb-3 border-bottom custom-footer-border">
+
+      <div class="col-lg-4 pe-lg-5 reveal delay-1">
+        <a class="navbar-brand fw-bold fs-3 text-decoration-none mb-4 d-inline-block" href="#home" style="color: var(--text-color);">
+          Muhammad Hassan<span class="text-primary">.</span>
+        </a>
+        <p class="text-muted mb-4 fs-6 pe-md-4 line-height-lg">
+          A Frontend Developer expanding into full-stack engineering to craft precise, end-to-end digital experiences.
+        </p>
+        <div class="d-flex flex-column gap-3">
+          <a href="javascript:void(0)" onclick="copyEmail()" class="footer-contact-link d-inline-flex align-items-center text-decoration-none text-muted transition-all" style="cursor: pointer;">
+            <i id="copy-icon" class="fas fa-copy fa-fw me-2 text-primary opacity-75"></i> <span id="email-text">hello@example.com</span>
+          </a>
+          <span class="d-inline-flex align-items-center text-muted">
+            <i class="fas fa-map-marker-alt fa-fw me-2 text-primary opacity-75"></i> Pakistan (PKT)
+          </span>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-6 reveal delay-2">
+        <h6 class="fw-bold text-uppercase tracking-wider text-muted mb-4 fs-7">Expertise</h6>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+          <li><a href="#services" class="footer-icon-link"><i class="fas fa-laptop-code fa-fw me-2"></i> Web Dev</a></li>
+          <li><a href="#services" class="footer-icon-link"><i class="fas fa-server fa-fw me-2"></i> Backend Dev</a></li>
+          <li><a href="#services" class="footer-icon-link"><i class="fas fa-paint-brush fa-fw me-2"></i> UI/UX Design</a></li>
+          <li><a href="#skills" class="footer-icon-link"><i class="fas fa-shield-alt fa-fw me-2"></i> full-stack Development</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-6 reveal delay-3">
+        <h6 class="fw-bold text-uppercase tracking-wider text-muted mb-4 fs-7">Connect</h6>
+        <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+          <li><a href="#" class="footer-icon-link"><i class="fab fa-github fa-fw me-2"></i> GitHub</a></li>
+          <li><a href="#" class="footer-icon-link"><i class="fab fa-linkedin-in fa-fw me-2"></i> LinkedIn</a></li>
+          <li><a href="#" class="footer-icon-link"><i class="fab fa-twitter fa-fw me-2"></i> Twitter</a></li>
+          <li><a href="#" class="footer-icon-link"><i class="fab fa-instagram fa-fw me-2"></i> Instagram</a></li>
+          <li><a href="#" class="footer-icon-link"><i class="fab fa-facebook-f fa-fw me-2"></i> Facebook</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4 col-md-4 text-md-end mt-5 mt-md-0 d-flex flex-column align-items-md-end justify-content-between reveal delay-4">
+        <div>
+          <h6 class="fw-bold text-uppercase tracking-wider text-muted mb-4 fs-7">Status</h6>
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill border custom-footer-border bg-glass">
+            <span class="pulse-dot-small bg-success rounded-circle"></span>
+            <span class="fs-6 fw-medium text-muted">Available for Work</span>
+          </div>
+        </div>
+
+        <div class="mt-4 mt-md-0">
+           <a href="#contact" class="btn premium-btn rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2 shadow-sm hover-lift-subtle transition-all" style="background-color: #25D366; border-color: #25D366; color: white;">
+             <i class="fab fa-whatsapp fs-5"></i> Let's Chat
+           </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="row align-items-center pt-2 reveal delay-1">
+      <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+        <p class="text-muted mb-0 fs-6 fw-medium opacity-75">&copy; 2026 Muhammad Hassan. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="#home" id="backToTop" class="scroll-top-minimal d-inline-flex align-items-center justify-content-center rounded-circle border custom-footer-border text-muted transition-all" title="Back to Top">
+          <i class="fas fa-chevron-up"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+  <script src="./project.js"></script>
+  </body>
+
+</html>

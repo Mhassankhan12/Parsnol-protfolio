@@ -1,0 +1,991 @@
+/* =========================================
+   THEME VARIABLES & BASE STYLES
+   ========================================= */
+:root {
+  --bg-color: #f8f9fa; 
+  --text-color: #212529;
+  --nav-bg: rgba(255, 255, 255, 0.65); 
+  --nav-text: #495057;
+  --border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg-color: #0a0a0a; /* Deep, rich dark background */
+  --text-color: #f8f9fa;
+  --nav-bg: rgba(20, 20, 20, 0.75);
+  --nav-text: #ced4da;
+  --border-color: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.4s ease, color 0.4s ease;
+  margin: 0;
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   CUSTOM SCROLLBAR & SELECTION
+   ========================================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 110, 253, 0.4);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 110, 253, 0.8);
+}
+
+::selection {
+  background: rgba(13, 110, 253, 0.2);
+  color: #0d6efd;
+}
+
+[data-theme="dark"] ::selection {
+  background: rgba(13, 110, 253, 0.4);
+  color: #ffffff;
+}
+
+/* --- Custom Cursor CSS Removed --- */
+
+/* =========================================
+   NAVBAR STYLES (Floating Pill)
+   ========================================= */
+.custom-transparent-nav {
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.custom-transparent-nav .navbar-brand {
+  color: var(--text-color);
+}
+
+.floating-nav-pill {
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(15px); 
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border 0.3s ease;
+}
+
+@media (min-width: 992px) {
+  .floating-nav-pill {
+    border-radius: 50px; 
+    padding: 6px 10px;
+  }
+}
+
+.floating-nav-pill .nav-link {
+  color: var(--nav-text);
+  font-weight: 500;
+  border-radius: 30px; 
+  transition: all 0.3s ease;
+  margin: 0 4px;
+}
+
+.floating-nav-pill .nav-link:hover,
+.floating-nav-pill .nav-link.active {
+  background-color: #0d6efd; 
+  color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(13, 110, 253, 0.25);
+}
+
+.nav-icon {
+  color: var(--text-color);
+  transition: transform 0.2s ease, color 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-icon:hover {
+  transform: scale(1.15);
+  color: #0d6efd;
+}
+
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+@media (max-width: 991px) {
+  .floating-nav-pill {
+    border-radius: 12px; 
+    padding: 15px;
+    margin-top: 15px;
+    background-color: var(--bg-color); 
+  }
+  .floating-nav-pill .nav-link { margin-bottom: 10px; }
+  .floating-nav-pill .nav-item:last-child .nav-link { margin-bottom: 0; }
+}
+
+/* =========================================
+   CINEMATIC HERO SECTION
+   ========================================= */
+.modern-hero {
+  min-height: 100vh;
+  padding-top: 80px;
+  background-color: transparent;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, var(--border-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-color) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 15%, black 85%, transparent);
+  opacity: 0.7;
+  z-index: 0;
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  color: var(--text-color);
+}
+
+.hero-subtitle {
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  color: var(--nav-text);
+  max-width: 800px;
+  margin: 0 auto;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.text-light-glow {
+  color: var(--text-color);
+  font-weight: 600;
+}
+
+/* --- Hero Gradient Text --- */
+.gradient-text-hero {
+  background: linear-gradient(135deg, #0d6efd 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  display: inline-block;
+}
+
+[data-theme="dark"] .gradient-text-hero {
+  background: linear-gradient(135deg, #4da3ff 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- Ultra Modern Typography Hero --- */
+.modern-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  background: rgba(13, 110, 253, 0.05);
+  border: 1px solid rgba(13, 110, 253, 0.2);
+  border-radius: 50px;
+  color: #0d6efd;
+  font-weight: 600;
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+[data-theme="dark"] .modern-badge-top {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse-green 2s infinite;
+}
+@keyframes pulse-green {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.hero-title-massive {
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+}
+.text-nav {
+  color: var(--nav-text);
+}
+
+.tech-pill-frontend {
+  display: inline-block;
+  padding: 5px 15px;
+  background-color: rgba(13, 110, 253, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(13, 110, 253, 0.1);
+  color: #0d6efd;
+}
+[data-theme="dark"] .tech-pill-frontend {
+  background-color: rgba(13, 110, 253, 0.15);
+  border-color: rgba(13, 110, 253, 0.2);
+  color: #66b0ff;
+}
+
+.tech-pill-backend {
+  display: inline-block;
+  padding: 5px 15px;
+  background-color: rgba(25, 135, 84, 0.05);
+  border-radius: 20px;
+  border: 1px solid rgba(25, 135, 84, 0.1);
+  color: #198754;
+}
+[data-theme="dark"] .tech-pill-backend {
+  background-color: rgba(25, 135, 84, 0.15);
+  border-color: rgba(25, 135, 84, 0.2);
+  color: #75cfa0;
+}
+
+.char-gradient-frontend {
+  background: linear-gradient(135deg, #0d6efd 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme="dark"] .char-gradient-frontend {
+  background: linear-gradient(135deg, #4da3ff 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.char-gradient-backend {
+  background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+[data-theme="dark"] .char-gradient-backend {
+  background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- Character Stagger Animation --- */
+.char-anim-span {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+}
+
+.char-anim-out-right {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.char-anim-in {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.char-anim-out-left {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+/* --- Richer Hero Glowing Orbs --- */
+.hero-glow-1 {
+  background: radial-gradient(circle, rgba(13,110,253,0.15) 0%, rgba(13,110,253,0) 70%);
+  animation: float-glow 10s ease-in-out infinite alternate;
+}
+.hero-glow-2 {
+  background: radial-gradient(circle, rgba(0,212,255,0.15) 0%, rgba(0,212,255,0) 70%);
+  animation: float-glow 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float-glow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -50px) scale(1.1); }
+}
+
+[data-theme="dark"] .hero-glow-1 {
+  background: radial-gradient(circle, rgba(13,110,253,0.3) 0%, rgba(13,110,253,0) 70%);
+}
+[data-theme="dark"] .hero-glow-2 {
+  background: radial-gradient(circle, rgba(102,16,242,0.3) 0%, rgba(102,16,242,0) 70%);
+}
+
+/* =========================================
+   SENIOR UI/UX COMPONENTS
+   ========================================= */
+.glass-badge {
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  padding: 8px 24px;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.interactive-badge {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.interactive-badge:hover {
+  transform: translateY(-5px);
+  background: rgba(13, 110, 253, 0.08); 
+  border-color: rgba(13, 110, 253, 0.4);
+  box-shadow: 0 10px 20px rgba(13, 110, 253, 0.15) !important;
+}
+
+.premium-btn {
+  padding: 1rem 2.8rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Solid Button (Primary) - Fixed */
+.btn-solid {
+  background-color: #0d6efd !important; /* Locks the blue color */
+  color: #ffffff !important;            /* Locks the white text */
+  border: 1px solid #0d6efd !important;
+  z-index: 1;
+}
+
+/* Hover shine effect for solid button */
+.btn-solid::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  z-index: -1;
+  transition: all 0.6s ease;
+}
+
+.btn-solid:hover {
+  background-color: #0b5ed7 !important; /* Slightly darker blue on hover */
+  color: #ffffff !important;            /* Keeps text white */
+  border: 1px solid #0a58ca !important;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(13, 110, 253, 0.4) !important;
+}
+
+.btn-solid:hover::before { 
+  left: 150%; 
+}
+
+.btn-glass {
+  background: transparent;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+}
+
+.btn-glass:hover {
+  background: var(--text-color);
+  color: var(--bg-color);
+  transform: translateY(-4px);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .btn-glass:hover {
+  box-shadow: 0 15px 25px rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.reveal:nth-child(1) { transition-delay: 0.1s; }
+.reveal:nth-child(2) { transition-delay: 0.2s; }
+.reveal:nth-child(3) { transition-delay: 0.3s; }
+.reveal:nth-child(4) { transition-delay: 0.4s; }
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+/* =========================================
+   SENIOR "BENTO" ABOUT SECTION
+   ========================================= */
+
+.about-section {
+  background-color: transparent;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+/* --- Massive Background Typography --- */
+.bg-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(10rem, 25vw, 25rem); /* Extremely massive text */
+  font-weight: 900;
+  color: var(--text-color);
+  opacity: 0.03; /* Barely visible */
+  z-index: 0;
+  white-space: nowrap;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .bg-watermark {
+  opacity: 0.02;
+}
+
+/* --- Bento Grid Cards --- */
+/* --- Bento Grid Cards (Updated with Soft, Multi-Layered Shadow) --- */
+.bento-card {
+  background: var(--nav-bg); 
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  
+  /* Modern, layered shadow for light mode */
+  box-shadow: 
+    0 4px 6px rgba(0, 0, 0, 0.02),  /* Soft first layer */
+    0 10px 20px rgba(0, 0, 0, 0.05); /* Deeper second layer for depth */
+    
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+/* --- Upgraded Dark Mode for Bento Grid --- */
+[data-theme="dark"] .bento-card {
+  background: rgba(35, 35, 35, 0.55); /* Slightly lighter to separate from the black background */
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.15); /* Crucial: Adds a subtle 'glass edge' light reflection */
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Force high-contrast text inside the dark cards */
+[data-theme="dark"] .bento-card .text-muted {
+  color: #adb5bd !important; 
+}
+
+[data-theme="dark"] .bento-card p.opacity-90 {
+  color: #f8f9fa !important; /* Makes the main story paragraph pop */
+}
+
+/* Fixes the quote icon so it doesn't vanish */
+[data-theme="dark"] .bento-card .fa-quote-left {
+  opacity: 0.4 !important; 
+}
+
+/* Fixes the "Video Editing" black icon box blending into the dark card */
+[data-theme="dark"] .bento-card .bg-dark {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff !important;
+}
+
+.hover-lift-subtle:hover {
+  transform: translateY(-5px);
+  border-color: rgba(13, 110, 253, 0.3);
+}
+
+/* --- Image Bento Treatments --- */
+.image-bento img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-bento:hover img {
+  transform: scale(1.05);
+}
+
+/* Adds a subtle dark gradient over the image so the floating stat pops */
+.image-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 40%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* --- Typography Helpers --- */
+.tracking-wider { letter-spacing: 0.1em; }
+.line-height-lg { line-height: 1.8; }
+.object-fit-cover { object-fit: cover; }
+.select-none { user-select: none; }
+
+
+/* =========================================
+   UPGRADED SCROLL REVEAL (Camera Focus Effect)
+   *** Replace your old .reveal CSS with this ***
+   ========================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px) scale(0.95); /* Slides up AND scales up */
+  filter: blur(10px); /* Starts out of focus */
+  transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); /* Slower, buttery smooth curve */
+  will-change: opacity, transform, filter; /* Optimizes browser rendering */
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* Specific delays for the Bento Grid staggering */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.25s; }
+.delay-3 { transition-delay: 0.4s; }
+.delay-4 { transition-delay: 0.55s; }
+
+
+/* skill section */
+
+/* =========================================
+   SKILLS SECTION STYLES
+   ========================================= */
+
+.skills-section {
+  background-color: transparent;
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+/* --- Utilities --- */
+.blur-100 { filter: blur(120px); }
+.max-w-700 { max-width: 700px; }
+.py-6 { padding-top: 5rem; padding-bottom: 5rem; }
+
+/* Inverts specific black icons (like GitHub/CapCut) in dark mode so they are visible */
+[data-theme="dark"] .dark-invert {
+  color: #ffffff !important;
+}
+
+/* --- Interactive Skill Pills --- */
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+/* Dark Mode adjustment for Skill Pills */
+[data-theme="dark"] .skill-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Hover effect: Pill lifts up and borders glow primary blue */
+.skill-pill:hover {
+  transform: translateY(-4px) scale(1.03);
+  background: var(--nav-bg);
+  border-color: #0d6efd;
+  color: var(--text-color);
+  box-shadow: 0 8px 20px rgba(13, 110, 253, 0.15);
+}
+
+[data-theme="dark"] .skill-pill:hover {
+  box-shadow: 0 8px 20px rgba(13, 110, 253, 0.3);
+  background: rgba(13, 110, 253, 0.1);
+}
+/* =========================================
+   AGENCY SERVICES SECTION STYLES
+   ========================================= */
+
+.agency-card {
+  border-top: 3px solid transparent !important; /* Prepares the top border for the hover effect */
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Lights up the top border with your primary color on hover */
+.agency-card:hover {
+  border-top: 3px solid #0d6efd !important;
+  transform: translateY(-8px);
+}
+
+/* --- Massive Background Numbers --- */
+.agency-number {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  font-size: 8rem;
+  font-weight: 900;
+  color: var(--text-color);
+  opacity: 0.03; /* Barely visible default state */
+  z-index: 0;
+  transition: all 0.5s ease;
+  line-height: 1;
+}
+
+[data-theme="dark"] .agency-number {
+  opacity: 0.02;
+}
+
+/* The number smoothly shifts and gets slightly brighter on hover */
+.agency-card:hover .agency-number {
+  transform: translateY(10px) scale(1.05);
+  color: #0d6efd;
+  opacity: 0.06;
+}
+
+/* --- Refined Minimalist List --- */
+.agency-list li {
+  position: relative;
+  margin-bottom: 0.8rem;
+  font-size: 0.95rem;
+  color: var(--text-color);
+  opacity: 0.85;
+  padding-left: 1.5rem;
+}
+
+[data-theme="dark"] .agency-list li {
+  color: #e9ecef;
+}
+
+/* Custom minimal bullet points */
+.agency-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: #0d6efd;
+  font-weight: bold;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+}
+
+.agency-card:hover .agency-list li::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* projects section */
+/* =========================================
+   PROJECTS SECTION STYLES
+   ========================================= */
+
+/* Prevents the image from spilling out of the rounded top corners */
+.project-card {
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Image zoom effect on hover */
+.project-img-wrapper img {
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover .project-img-wrapper img {
+  transform: scale(1.08);
+}
+
+/* --- The Glass Hover Overlay --- */
+.project-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 110, 253, 0.85); /* Primary blue tint */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: all 0.4s ease;
+  z-index: 2;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+/* --- The Icon Buttons Inside the Overlay --- */
+.project-link-btn {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transform: translateY(30px); /* Start lower down */
+  opacity: 0;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Make buttons slide up and fade in on hover */
+.project-card:hover .project-link-btn {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Delay the second button slightly for a staggered animation */
+.project-card:hover .project-link-btn:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+/* Dark mode adjustment for the mini tech pills */
+[data-theme="dark"] .project-card .bg-primary-subtle {
+  background-color: rgba(13, 110, 253, 0.1) !important;
+  color: #7ab0ff !important;
+  border-color: rgba(13, 110, 253, 0.2) !important;
+}
+
+
+/* =========================================
+   CONTACT SECTION STYLES
+   ========================================= */
+
+/* Contact Information Icons */
+.contact-icon-box {
+  width: 55px;
+  height: 55px;
+  transition: all 0.3s ease;
+}
+
+[data-theme="dark"] .contact-icon-box {
+  background-color: rgba(13, 110, 253, 0.15) !important;
+  color: #7ab0ff !important;
+}
+
+/* Glass Social Buttons */
+.social-glass-btn {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--nav-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  font-size: 1.2rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-glass-btn:hover {
+  background: #0d6efd;
+  color: #ffffff;
+  border-color: #0d6efd;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(13, 110, 253, 0.3);
+}
+
+/* --- Premium Form Inputs --- */
+.custom-input {
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--text-color);
+  padding: 0.8rem 1.2rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Dark Mode Inputs */
+[data-theme="dark"] .custom-input {
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .custom-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* The Glowing Focus State */
+.custom-input:focus {
+  background-color: transparent;
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+  color: var(--text-color);
+}
+
+[data-theme="dark"] .custom-input:focus {
+  background-color: rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.25);
+  color: #ffffff;
+}
+
+/* --- Form Validation Glow --- */
+.custom-input:focus:valid {
+  border-color: #198754;
+  box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.15);
+}
+[data-theme="dark"] .custom-input:focus:valid {
+  box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.25);
+}
+
+.custom-input:focus:invalid:not(:placeholder-shown) {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.15);
+}
+[data-theme="dark"] .custom-input:focus:invalid:not(:placeholder-shown) {
+  box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.25);
+}
+
+/* =========================================
+   DARK MODE TEXT VISIBILITY FIXES
+   ========================================= */
+
+/* 1. Brightens all "muted" text across the whole site in dark mode */
+[data-theme="dark"] .text-muted {
+  color: #ced4da !important; 
+}
+
+/* 2. Makes the Contact Form labels crisp and white */
+[data-theme="dark"] .contact-section .form-label {
+  color: #f8f9fa !important;
+}
+
+/* 3. Ensures the big header in the left column pops */
+[data-theme="dark"] .contact-section h3.fs-2 {
+  color: #ffffff !important;
+}
+
+/* 4. Brightens the tiny "Email" and "Location" labels */
+[data-theme="dark"] .contact-section .tracking-wider {
+  color: #adb5bd !important;
+}
+
+/* =========================================
+   PRECISION TECH FOOTER STYLES
+   ========================================= */
+
+.tech-footer {
+  background-color: transparent;
+}
+
+/* --- Perfect Icon Links --- */
+.footer-icon-link {
+  color: var(--text-color);
+  opacity: 0.75;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Fades the icon slightly more than the text by default */
+.footer-icon-link i {
+  color: var(--text-color);
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect: Text slides right, color turns blue, icon fully lights up */
+.footer-icon-link:hover {
+  opacity: 1;
+  color: #0d6efd;
+  transform: translateX(5px);
+}
+
+.footer-icon-link:hover i {
+  color: #0d6efd;
+  opacity: 1;
+}
+
+.footer-contact-link:hover {
+  color: #0d6efd !important;
+}
+
+/* --- Tiny Status Pulse --- */
+.pulse-dot-small {
+  width: 8px;
+  height: 8px;
+  box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.5);
+  animation: pulse-small 2s infinite;
+}
+
+@keyframes pulse-small {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(25, 135, 84, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); }
+}
+
+/* --- Floating Minimal Back to Top --- */
+.scroll-top-minimal {
+  width: 45px;
+  height: 45px;
+  text-decoration: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-top-minimal.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.scroll-top-minimal:hover {
+  background: #0d6efd;
+  border-color: #0d6efd !important;
+  color: white !important;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+}
+
+/* Soft glass background for the status pill */
+.bg-glass {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .bg-glass {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+/* Utility classes */
+.fs-7 { font-size: 0.8rem; }
+.custom-footer-border {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="dark"] .custom-footer-border {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
