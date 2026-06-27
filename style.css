@@ -229,34 +229,6 @@ body {
   color: var(--nav-text);
 }
 
-.tech-pill-frontend {
-  display: inline-block;
-  padding: 5px 15px;
-  background-color: rgba(13, 110, 253, 0.05);
-  border-radius: 20px;
-  border: 1px solid rgba(13, 110, 253, 0.1);
-  color: #0d6efd;
-}
-[data-theme="dark"] .tech-pill-frontend {
-  background-color: rgba(13, 110, 253, 0.15);
-  border-color: rgba(13, 110, 253, 0.2);
-  color: #66b0ff;
-}
-
-.tech-pill-backend {
-  display: inline-block;
-  padding: 5px 15px;
-  background-color: rgba(25, 135, 84, 0.05);
-  border-radius: 20px;
-  border: 1px solid rgba(25, 135, 84, 0.1);
-  color: #198754;
-}
-[data-theme="dark"] .tech-pill-backend {
-  background-color: rgba(25, 135, 84, 0.15);
-  border-color: rgba(25, 135, 84, 0.2);
-  color: #75cfa0;
-}
-
 .char-gradient-frontend {
   background: linear-gradient(135deg, #0d6efd 0%, #00d4ff 100%);
   -webkit-background-clip: text;
